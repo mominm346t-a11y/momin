@@ -22,7 +22,6 @@ async def check_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
             return
     except:
         pass
-    # জয়েন করেনি, তাই মেসেজ ডিলিট + চ্যানেল জয়েন করতে বলো
     try:
         await update.message.delete()
     except:
@@ -30,12 +29,13 @@ async def check_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     keyboard = [[InlineKeyboardButton("📢 চ্যানেলে জয়েন করো", url="https://t.me/mim1037")]]
     await context.bot.send_message(
         chat_id=update.effective_chat.id,
-        text=f"👋 @{update.effective_user.username or update.effective_user.first_name} আগে আমাদের চ্যানেলে জয়েন করো, তারপর মেসেজ দাও! 👇",
+        text=f"আগে আমাদের চ্যানেল জয়েন করুন 👇",
         reply_markup=InlineKeyboardMarkup(keyboard)
     )
 
 def run_flask():
-    app_flask.run(host="0.0.0.0", port=10000)
+    port = int(os.environ.get("PORT", 10000))
+    app_flask.run(host="0.0.0.0", port=port)
 
 if __name__ == "__main__":
     Thread(target=run_flask, daemon=True).start()
